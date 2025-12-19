@@ -91,15 +91,25 @@
 }
 
 @utility flex-center {
-  @apply flex items-center justify-center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 @utility text-gradient {
-  @apply to-blue bg-gradient-to-b from-white via-white bg-clip-text font-semibold text-transparent;
+  background: linear-gradient(to bottom, white, white, var(--color-blue));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font-weight: 600;
 }
 
 @utility glass {
-  @apply bg-[#12121280]/50 rounded-md bg-clip-padding backdrop-filter backdrop-blur-xl border-b border-border-dark;
+  background: rgba(18, 18, 18, 0.5);
+  border-radius: 0.375rem;
+  background-clip: padding-box;
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--color-border-dark);
 }
 
 @utility card-shadow {
