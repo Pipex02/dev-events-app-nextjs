@@ -57,6 +57,12 @@ BookingSchema.pre('save', async function (next) {
 });
 
 /**
+ * Compound unique index to prevent duplicate bookings
+ * Ensures one email can only book once per event
+ */
+BookingSchema.index({ eventId: 1, email: 1 }, { unique: true });
+
+/**
  * Export Booking model
  * Use existing model if already compiled (prevents OverwriteModelError in development)
  */

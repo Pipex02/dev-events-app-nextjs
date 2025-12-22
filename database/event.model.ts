@@ -147,6 +147,18 @@ EventSchema.pre('save', function (next) {
 });
 
 /**
+ * Compound indexes for optimized query performance
+ */
+// Find events by date and mode (e.g., upcoming online events)
+EventSchema.index({ date: 1, mode: 1 });
+
+// Find events by tag and date (e.g., tech events sorted by date)
+EventSchema.index({ tags: 1, date: 1 });
+
+// Find organizer's events sorted by date (descending)
+EventSchema.index({ organizer: 1, date: -1 });
+
+/**
  * Export Event model
  * Use existing model if already compiled (prevents OverwriteModelError in development)
  */
